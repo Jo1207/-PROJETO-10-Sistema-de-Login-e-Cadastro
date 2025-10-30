@@ -1,0 +1,50 @@
+# Projeto 10 — Sistema de Login e Cadastro
+
+usuarios = {}  # Dicionário para armazenar usuários e senhas
+
+while True:
+    print("\n===== SISTEMA DE LOGIN =====")
+    print("1 - Cadastrar novo usuário")
+    print("2 - Fazer login")
+    print("3 - Listar usuários cadastrados")
+    print("4 - Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    # --- Cadastro ---
+    if opcao == "1":
+        usuario = input("Digite o nome de usuário: ")
+
+        if usuario in usuarios:
+            print("⚠️ Usuário já cadastrado. Tente outro nome.")
+        else:
+            senha = input("Digite a senha: ")
+            usuarios[usuario] = senha
+            print(f"✅ Usuário '{usuario}' cadastrado com sucesso!")
+
+    # --- Login ---
+    elif opcao == "2":
+        usuario = input("Digite o nome de usuário: ")
+        senha = input("Digite a senha: ")
+
+        if usuario in usuarios and usuarios[usuario] == senha:
+            print(f"🔓 Login bem-sucedido! Bem-vindo(a), {usuario}!")
+        else:
+            print("❌ Usuário ou senha incorretos.")
+
+    # --- Listar usuários cadastrados ---
+    elif opcao == "3":
+        if len(usuarios) == 0:
+            print("Nenhum usuário cadastrado.")
+        else:
+            print("\n👥 Usuários cadastrados:")
+            for nome in usuarios.keys():
+                print(f"- {nome}")
+
+    # --- Sair do sistema ---
+    elif opcao == "4":
+        print("👋 Encerrando o sistema. Até logo!")
+        break
+
+    else:
+        print("⚠️ Opção inválida. Tente novamente.")
